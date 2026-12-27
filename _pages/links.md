@@ -23,22 +23,28 @@ sitemap: false
 
 <ul class="bp-links">
   <li class="featured"><a data-track href="https://apps.apple.com/us/app/pilgrim-prayer-list/id6813986018"><strong>Prayer List</strong><span>Keep the people you pray for close</span></a></li>
-  <!-- TODO: Chrona App Store ID not known (Everlight repo has placeholder idXXXXXXXXXX). Using product page until real URL exists. -->
   <li><a data-track href="https://everlight-digital.com/apps/chrona.html"><strong>Chrona</strong><span>Make the most of your time</span></a></li>
+  <li><a data-track href="https://everlight-digital.com/products/margin/"><strong>Margin</strong><span>The podcast player that shows where your time goes</span></a></li>
   <li><a data-track href="https://apps.apple.com/us/app/olive-household-rhythms/id6762567367"><strong>Olive</strong><span>A calm home for your family's week</span></a></li>
   <li><a data-track href="https://apps.apple.com/us/app/regen-athlete/id6764216927"><strong>Regen</strong><span>Recovery insights for athletes</span></a></li>
   <li><a data-track href="https://apps.apple.com/us/app/pilgrim-bible-prayer/id6769929244"><strong>Pilgrim</strong><span>Bible &amp; prayer, without the guilt</span></a></li>
   <li><a data-track href="https://www.pastorshepherd.com"><strong>Shepherd</strong><span>Pastoral care software for churches</span></a></li>
+  <li><a data-track href="https://x.com/bpratt116"><strong>X</strong><span>@bpratt116</span></a></li>
+  <li><a data-track href="https://www.threads.com/@bpratt116"><strong>Threads</strong><span>@bpratt116</span></a></li>
 </ul>
 
 <div class="home-cta" id="signup">
   <h2>Get updates</h2>
-  <p>New posts and app news. No spam.</p>
-  <!-- TODO(Resend): no backend yet. Wire to a Resend audience (brendanpratt.org is NOT yet a Resend domain; add + verify it first).
-       CAN-SPAM: every email sent must include a working unsubscribe link and a valid physical postal address. -->
-  <form onsubmit="event.preventDefault();this.querySelector('[type=submit]').value='Coming soon';">
-    <input type="email" placeholder="you@example.com" required aria-label="Email address" />
-    <input type="submit" value="Notify me" />
+  <p>New posts in your inbox. No spam, unsubscribe anytime.</p>
+  <form
+    action="https://buttondown.com/api/emails/embed-subscribe/bpratt116"
+    method="post"
+    target="popupwindow"
+    onsubmit="window.open('https://buttondown.com/bpratt116', 'popupwindow')"
+  >
+    <label class="sr-only" for="links-email">Email address</label>
+    <input id="links-email" type="email" name="email" placeholder="you@example.com" required />
+    <input type="submit" value="Subscribe" />
   </form>
 </div>
 

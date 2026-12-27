@@ -135,16 +135,18 @@ h1, h2, h3, h4, h5, h6,
   color: var(--pt-accent);
 }
 
-/* Drop cap on first paragraph of posts */
+/* Drop cap on first paragraph of posts and pages.
+   Keep the letter inside two body lines and leave a gap so it
+   does not collide with the opening words on narrow screens. */
 .page__content > p:first-of-type::first-letter {
   float: left;
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 5rem;
-  line-height: 0.9;
+  font-size: 4.4rem;
+  line-height: 0.82;
   font-weight: 700;
   color: var(--pt-accent);
-  padding: 0.35rem 0.6rem 0 0;
-  margin-top: 0.15rem;
+  padding: 0.08em 0.18em 0 0;
+  margin: 0.06em 0.12em 0 0;
 }
 
 /* Softer blockquote */
@@ -576,8 +578,10 @@ a.scripture-ref {
   }
 
   .page__content > p:first-of-type::first-letter {
-    font-size: 3.6rem;
-    padding: 0.25rem 0.4rem 0 0;
+    font-size: 3.05rem;
+    line-height: 0.84;
+    padding: 0.04em 0.16em 0.02em 0;
+    margin: 0.1em 0.08em 0 0;
   }
 
   .home-cta {
