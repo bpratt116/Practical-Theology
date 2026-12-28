@@ -1,0 +1,11 @@
+{%- assign item = include.post -%}
+{%- assign words = item.content | number_of_words -%}
+{%- assign minutes = words | divided_by: 200 -%}
+{%- if minutes < 1 -%}{%- assign minutes = 1 -%}{%- endif -%}
+<p class="ch-meta">
+  <time class="ch-pill" datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%b %-d" }}</time>
+  {%- if item.categories and item.categories.size > 0 -%}
+    <a class="ch-kicker" href="{{ '/categories/#' | append: item.categories.first | relative_url }}">{{ item.categories.first }}</a>
+  {%- endif -%}
+  <span class="ch-readtime">{{ minutes }} min read</span>
+</p>

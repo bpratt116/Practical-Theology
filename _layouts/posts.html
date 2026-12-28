@@ -1,0 +1,32 @@
+---
+layout: default
+---
+
+<div class="ch-shell ch-shell--single">
+  <div class="ch-feed">
+    <header class="ch-page-head">
+      <h1>Posts</h1>
+      <p>Notes on Scripture, prayer, and the Christian life.</p>
+    </header>
+
+    {% for post in site.posts %}
+      {% assign thumb = post.header.teaser | default: post.header.overlay_image %}
+      <article class="ch-row">
+        <div class="ch-row__copy">
+          <h2 class="ch-row__title">
+            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          </h2>
+          {% if post.excerpt %}
+            <p class="ch-row__excerpt">{{ post.excerpt | strip_html | strip_newlines | truncate: 160 }}</p>
+          {% endif %}
+          {% include ch-post-meta.html post=post %}
+        </div>
+        {% if thumb %}
+          <a class="ch-row__thumb" href="{{ post.url | relative_url }}">
+            <img src="{{ thumb | relative_url }}" alt="" />
+          </a>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+</div>

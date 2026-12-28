@@ -1,0 +1,58 @@
+{%- assign masthead_title = site.masthead_title | default: site.title -%}
+<header class="ch-masthead">
+  <div class="ch-masthead__inner">
+    <a class="ch-wordmark" href="{{ '/' | relative_url }}">{{ masthead_title }}</a>
+
+    <button class="ch-menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="visually-hidden">Toggle menu</span>
+      <span aria-hidden="true"></span>
+    </button>
+
+    <nav id="site-nav" class="ch-nav" aria-label="Primary">
+      {% if site.search == true %}
+      <button class="search__toggle ch-nav__explore" type="button">
+        <i class="fas fa-search" aria-hidden="true"></i>
+        <span>Explore</span>
+      </button>
+      {% endif %}
+
+      {%- for link in site.data.navigation.main -%}
+        <a href="{{ link.url | relative_url }}">{{ link.title }}</a>
+      {%- endfor -%}
+
+      <button type="button"
+              id="pt-theme-toggle"
+              class="ch-theme-toggle"
+              aria-label="Toggle color theme"
+              title="Toggle color theme">
+        <span aria-hidden="true" id="pt-theme-icon">☾</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<script>
+  (function () {
+    var toggle = document.querySelector(".ch-menu-toggle");
+    var nav = document.getElementById("site-nav");
+    if (!toggle || !nav) return;
+    function setOpen(open) {
+      nav.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+    }
+
+    toggle.addEventListener("click", function () {
+      setOpen(!nav.classList.contains("is-open"));
+    });
+
+    nav.querySelectorAll("a, .search__toggle").forEach(function (el) {
+      el.addEventListener("click", function () {
+        setOpen(false);
+      });
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") setOpen(false);
+    });
+  })();
+</script>

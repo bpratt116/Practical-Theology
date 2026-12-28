@@ -1,0 +1,23 @@
+---
+layout: default
+---
+
+<section class="ch-about-hero">
+  <div class="ch-about-hero__inner">
+    <img src="{{ site.author.avatar | relative_url }}" alt="{{ site.author.name }}" />
+    <div>
+      <h1>{{ site.author.name }}</h1>
+      <p>{{ site.author.bio }} · {{ site.author.location }}</p>
+    </div>
+  </div>
+</section>
+
+<div class="ch-about">
+  <div class="ch-about__photo">
+    <img src="{{ site.author.avatar | relative_url }}" alt="{{ site.author.name }}" />
+  </div>
+  <div class="ch-about__bio page__content">
+    <h2>Biography</h2>
+    {{ content }}
+  </div>
+</div>

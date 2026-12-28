@@ -4,7 +4,7 @@
 {% assign thumb = "https://i.ytimg.com/vi/" | append: s.youtube_id | append: "/hqdefault.jpg" %}
 <article class="sermon-card">
   <a class="sermon-card__thumb" href="{{ href | escape }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-    <img src="{{ thumb | escape }}" alt="" loading="lazy" width="480" height="360">
+    <img src="{{ thumb | escape }}" alt="" loading="{% if include.eager %}eager{% else %}lazy{% endif %}" width="480" height="360">
     <span class="sermon-card__play" aria-hidden="true"><i class="fas fa-play"></i></span>
   </a>
   <div class="sermon-card__body">

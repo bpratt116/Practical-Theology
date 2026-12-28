@@ -1,0 +1,83 @@
+---
+layout: default
+---
+
+<div class="ch-shell">
+  <div class="ch-feed">
+    {% for post in site.posts %}
+      {% assign thumb = post.header.teaser | default: post.header.overlay_image %}
+      {% if forloop.first %}
+        <article class="ch-feature">
+          <h1 class="ch-feature__title">
+            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          </h1>
+          {% include ch-post-meta.html post=post %}
+          {% if thumb %}
+            <a class="ch-feature__media" href="{{ post.url | relative_url }}">
+              <img src="{{ thumb | relative_url }}" alt="" />
+            </a>
+          {% endif %}
+          {% if post.excerpt %}
+            <p class="ch-feature__excerpt">{{ post.excerpt | strip_html | strip_newlines | truncate: 220 }}</p>
+          {% endif %}
+          <p class="ch-continue">
+            <a href="{{ post.url | relative_url }}">Continue reading →</a>
+          </p>
+        </article>
+      {% else %}
+        <article class="ch-row">
+          <div class="ch-row__copy">
+            <h2 class="ch-row__title">
+              <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+            </h2>
+            {% if post.excerpt %}
+              <p class="ch-row__excerpt">{{ post.excerpt | strip_html | strip_newlines | truncate: 160 }}</p>
+            {% endif %}
+            {% include ch-post-meta.html post=post %}
+          </div>
+          {% if thumb %}
+            <a class="ch-row__thumb" href="{{ post.url | relative_url }}">
+              <img src="{{ thumb | relative_url }}" alt="" />
+            </a>
+          {% endif %}
+        </article>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <aside class="ch-aside">
+    <section class="ch-welcome">
+      {{ content }}
+      <p class="ch-welcome__sign">— {{ site.author.name }}</p>
+    </section>
+
+    {% include sermons-merged.html %}
+    {% assign latest = sermons_merged | first %}
+    {% if latest %}
+      <section class="ch-side-card">
+        {% if latest.source contains "full service" %}
+          <h2>Latest service</h2>
+        {% else %}
+          <h2>Latest sermon</h2>
+        {% endif %}
+        {% include sermon-card.html sermon=latest eager=true %}
+        <p><a href="{{ '/sermons/' | relative_url }}">All sermons →</a></p>
+      </section>
+    {% endif %}
+
+    <section class="ch-side-card ch-side-card--subscribe">
+      <h2>Subscribe</h2>
+      <p>Get new posts in your inbox. No spam, unsubscribe anytime.</p>
+      <form
+        action="https://buttondown.com/api/emails/embed-subscribe/bpratt116"
+        method="post"
+        target="popupwindow"
+        onsubmit="window.open('https://buttondown.com/bpratt116', 'popupwindow')"
+      >
+        <label class="sr-only" for="home-email">Email address</label>
+        <input id="home-email" type="email" name="email" placeholder="Email address" required />
+        <input type="submit" value="Subscribe" />
+      </form>
+    </section>
+  </aside>
+</div>

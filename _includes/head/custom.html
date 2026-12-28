@@ -11,8 +11,7 @@
   (function () {
     try {
       var saved = localStorage.getItem('pt-theme');
-      var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-      var theme = saved || (prefersLight ? 'light' : 'dark');
+      var theme = saved || 'light';
       if (theme === 'light') {
         document.documentElement.setAttribute('data-theme', 'light');
       }

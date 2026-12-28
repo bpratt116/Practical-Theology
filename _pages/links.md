@@ -8,7 +8,7 @@ sitemap: false
 
 <style>
   .bp-links{list-style:none;margin:1.5rem 0;padding:0;display:grid;gap:.75rem}
-  .bp-links a{display:block;padding:1rem 1.1rem;border:1px solid rgba(0,0,0,.12);border-radius:10px;text-decoration:none;color:inherit}
+  .bp-links a{display:block;padding:1rem 1.1rem;border:1px solid var(--pt-border);border-radius:10px;text-decoration:none;color:inherit}
   .bp-links a strong{display:block;font-size:1.05em}
   .bp-links a span{font-size:.85em;opacity:.75}
   .bp-links .featured a{border-width:2px;border-color:currentColor}

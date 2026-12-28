@@ -2,7 +2,7 @@
 title: "Archive"
 permalink: /archive/
 layout: single
-author_profile: true
+author_profile: false
 ---
 
 Every post, grouped by year.
