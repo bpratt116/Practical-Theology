@@ -2,7 +2,7 @@
 title: "Sermons"
 permalink: /sermons/
 layout: single
-author_profile: true
+author_profile: false
 excerpt: "Recent LifePoint messages are full worship-service livestreams. Older messages come from YouTube."
 ---
 

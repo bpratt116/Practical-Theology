@@ -2,7 +2,7 @@
 title: "Subscribe"
 permalink: /subscribe/
 layout: single
-author_profile: true
+author_profile: false
 ---
 
 Get new posts in your inbox. No spam, unsubscribe anytime.

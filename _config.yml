@@ -19,7 +19,7 @@
 # in the templates via {{ site.myvariable }}.
 
 title: Practical Theology
-subtitle: for every day life.
+subtitle: for everyday life.
 repository: bpratt116/Practical-Theology
 masthead_title: "Practical Theology"
 title_separator: "|"
@@ -32,7 +32,7 @@ url: "https://brendanpratt.org" # the base hostname & protocol for your site
 author:
   name     : "Brendan Pratt"
   avatar   : "/assets/profile.jpg"
-  bio      : "Practical Theology for every day life"
+  bio      : "Practical Theology for everyday life"
   location : "Quincy, Illinois"
   links:
     - label: "LinkedIn"

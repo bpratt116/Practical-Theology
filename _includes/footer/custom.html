@@ -1,33 +1,20 @@
-<div class="site-footer-links" style="margin-top: 0.75rem; font-size: 0.85rem;">
-  <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
+<div class="site-footer-links">
+  <a href="{{ '/archive/' | relative_url }}">Archive</a>
+  <span aria-hidden="true"> · </span>
+  <a href="{{ '/categories/' | relative_url }}">Categories</a>
+  <span aria-hidden="true"> · </span>
+  <a href="{{ '/tags/' | relative_url }}">Tags</a>
   <span aria-hidden="true"> · </span>
   <a href="{{ '/contact/' | relative_url }}">Contact</a>
+  <span aria-hidden="true"> · </span>
+  <a href="{{ '/links/' | relative_url }}">Links</a>
+  <span aria-hidden="true"> · </span>
+  <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
   <span aria-hidden="true"> · </span>
   <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
 </div>
 
-<button type="button"
-        id="pt-theme-toggle"
-        class="theme-toggle"
-        aria-label="Toggle color theme"
-        title="Toggle color theme">
-  <span aria-hidden="true" id="pt-theme-icon">☾</span>
-</button>
-
 <script>
-  // Promote the sidebar author name from h3 to h2 so the document heading
-  // order starts at h1 -> h2 instead of h1 -> h3 (Lighthouse a11y fix).
-  (function () {
-    document.querySelectorAll('h3.author__name').forEach(function (h3) {
-      var h2 = document.createElement('h2');
-      Array.from(h3.attributes).forEach(function (a) {
-        h2.setAttribute(a.name, a.value);
-      });
-      h2.innerHTML = h3.innerHTML;
-      h3.replaceWith(h2);
-    });
-  })();
-
   (function () {
     var btn = document.getElementById('pt-theme-toggle');
     var icon = document.getElementById('pt-theme-icon');
