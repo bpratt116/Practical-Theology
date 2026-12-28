@@ -435,9 +435,12 @@ blockquote.scripture p:last-child {
   margin-top: 0.5rem;
 }
 
-/* Inline linked Scripture reference (plugin output) */
+/* Inline linked Scripture reference */
 a.scripture-ref {
   border-bottom-style: dotted;
+}
+.sermon-card__passage a.scripture-ref {
+  color: inherit;
 }
 
 /* -------- Archive page list (Tier 3 #10) -------- */
